@@ -46,7 +46,7 @@ window.ANIVERSARIO = {
     { arquivo: "midia/amigo-bandeira.jpg", legenda: "Agora, uma foto minha aleatória pra você ficar com vergonha kkkk", alt: "Seu amigo sorrindo e segurando uma bandeira vermelha." },
   ],
   videos: [
-    { arquivo: "https://github.com/angelogabriel1/angelogabriel1.github.io/releases/download/ellynha-video-2026-10-20/recado-2026-10-20.mp4", titulo: "Um recadinho pra você ♡" },
+    { arquivo: "https://github.com/angelogabriel1/angelogabriel1.github.io/releases/download/ellynha-video-2026-10-20/recado-otimizado.mp4", titulo: "Um recadinho pra você ♡" },
   ],
   encerramento: "Que venham mais histórias pra contar."
 };
