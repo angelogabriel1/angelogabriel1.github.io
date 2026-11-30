@@ -3,26 +3,251 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ad386a">
-  <title>Um dia só seu</title>
+  <meta name="theme-color" content="#a8325f">
+  <title>Feliz aniversário, Ikaelly ♡</title>
+  <meta name="description" content="Fiz um cantinho só pra você. Abre com calma, é todo seu.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://angelogabriel1.github.io/ellynha/">
+  <meta property="og:title" content="Feliz aniversário, Ikaelly ♡">
+  <meta property="og:description" content="Fiz um cantinho só pra você. Abre com calma, é todo seu.">
+  <meta property="og:image" content="https://angelogabriel1.github.io/ellynha/midia/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://angelogabriel1.github.io/ellynha/midia/preview.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="top"><a href="#inicio">feito com carinho</a><span>um presente em forma de página</span></header>
-  <main id="inicio">
-    <section class="videos-section video-first" id="videos-section" aria-label="Um recadinho em vídeo para você"><div id="videos"></div></section>
-    <section class="hero">
-      <div class="intro"><p class="eyebrow">HOJE A DESCULPA É O SEU ANIVERSÁRIO</p><h1>Que bom que<br>você existe<span>.</span></h1><p class="lead" id="intro">Separei este cantinho para te lembrar de uma coisa: você é muito querida.</p><a class="button" href="#carta">Tem uma coisa pra você ler <span aria-hidden="true">↘</span></a><p class="small">Pode ir com calma. Esse pedacinho do dia é seu.</p></div>
-      <div class="cover"><div class="paper"><div id="cover-image" class="cover-image"><span>uma foto nossa<br>vai morar aqui ♡</span></div><p id="cover-caption">das coisas boas que a vida trouxe</p></div><span class="scribble" aria-hidden="true">com carinho, de verdade.</span></div>
-    </section>
-    <section class="letter" id="carta"><p class="eyebrow">UM BILHETE PRA GUARDAR</p><h2 id="greeting">Ei, aniversariante.</h2><div id="letter-text"><p>Hoje eu queria te dar um abraço e dizer: ainda bem que a gente se encontrou por aí.</p><p>Tomara que o seu dia tenha comida gostosa, risada até a barriga doer e gente que te faz bem por perto. E que sobre bolo, porque isso também importa.</p><p>Feliz aniversário. Gosto muito de você. ♡</p></div><p class="signature" id="signature">De alguém que torce por você</p></section>
-    <section class="memories" id="lembrancas"><div class="section-heading"><div><p class="eyebrow">FOTOS PRA OLHAR DE NOVO</p><h2>Seu sorriso e uma lembrança nossa</h2></div><p>Tem a nossa ida ao cinema e alguns registros seus que eu adorei. Cada foto ganhou um recadinho.</p></div><div id="photos" class="photos"></div></section>
-    <section class="plans-section" id="planos"><p class="eyebrow">PRA QUANDO A GENTE COMBINAR</p><h2>Ainda tem muita coisa pela frente</h2><p class="section-intro">Algumas ideias pra nossa lista. Sem data marcada, mas com vontade.</p><ol id="plans" class="plans"></ol><p class="plans-footnote">Até hoje, 19/10/2026, a gente ainda não tem uma foto juntos. Seu amigo aqui fez um site inteiro antes de lembrar de pedir uma selfie. No próximo rolê a gente resolve isso, né?</p></section>
-    <section class="notes-section"><p class="eyebrow">SÓ PRA NÃO ESQUECER</p><h2>Coisinhas que eu te desejo</h2><div id="notes" class="notes"></div></section>
+<body class="is-locked">
 
-    <section class="comfort-section" id="carinho"><p class="eyebrow">ESSE AQUI PODE ABRIR MAIS DE UMA VEZ</p><h2>Um carinho pra levar com você</h2><p>Vale pra hoje e pra qualquer outro dia também.</p><button class="button comfort-button" id="comfort-button" type="button" aria-expanded="false" aria-controls="comfort-message" hidden>Abre quando precisar de um carinho ♡</button><div id="comfort-message" class="comfort-message" tabindex="-1"><h3 id="comfort-title">Ei, Xuxu.</h3><div id="comfort-text"><p>Eu admiro muito você e tô torcendo pelas suas conquistas. Gosto de ter você por perto. ♡</p></div></div></section>
-    <footer><span class="heart" aria-hidden="true">♡</span><p id="closing">Que venham mais histórias pra contar.</p><a href="#inicio">voltar lá pra cima ↑</a></footer>
+  <!-- Abertura: envelope -->
+  <div class="opening" id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+    <div class="opening-inner">
+      <p class="eyebrow light">feito com carinho</p>
+      <button class="envelope" id="envelope" type="button" aria-label="Abrir a surpresa">
+        <span class="envelope-back"></span>
+        <span class="envelope-letter"><span id="opening-name">Pra você</span></span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-seal" aria-hidden="true">♥</span>
+      </button>
+      <h1 class="opening-title" id="opening-title">Uma surpresa pra você</h1>
+      <p class="opening-hint">toque no envelope pra abrir</p>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <header class="top">
+    <a href="#inicio">feito com carinho ♡</a>
+    <nav aria-label="Seções">
+      <a href="#carta">carta</a>
+      <a href="#lembrancas">fotos</a>
+      <a href="#presentes">presentes</a>
+      <a href="#viagens">viagens</a>
+      <a href="#capsula">cápsula</a>
+      <a href="#bolo">bolo</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="videos-section" id="videos-section" aria-label="Um recadinho em vídeo para você">
+      <div id="videos"></div>
+    </section>
+
+    <section class="hero">
+      <div class="intro reveal">
+        <p class="eyebrow">Hoje a desculpa é o seu aniversário</p>
+        <h1>Que bom que<br>você <em>existe</em><span class="dot">.</span></h1>
+        <p class="lead" id="intro"></p>
+        <a class="button" href="#carta">Tem uma coisa pra você ler <span aria-hidden="true">↓</span></a>
+        <p class="small">Pode ir com calma. Esse pedacinho do dia é todo seu.</p>
+      </div>
+      <div class="cover reveal">
+        <figure class="polaroid tilt-right">
+          <span class="tape" aria-hidden="true"></span>
+          <div id="cover-image" class="cover-image"><span>uma foto nossa<br>vai morar aqui ♡</span></div>
+          <figcaption id="cover-caption" class="handwritten"></figcaption>
+        </figure>
+        <span class="scribble handwritten" aria-hidden="true">com carinho, de verdade.</span>
+      </div>
+    </section>
+
+    <section class="counter-section reveal" id="contador" aria-labelledby="counter-title">
+      <p class="eyebrow">Desde <span id="counter-since">1º de junho de 2026</span></p>
+      <h2 id="counter-title">A gente se conhece há</h2>
+      <div class="counter" role="timer" aria-live="off">
+        <div><strong id="c-days">0</strong><span>dias</span></div>
+        <div><strong id="c-hours">0</strong><span>horas</span></div>
+        <div><strong id="c-mins">0</strong><span>minutos</span></div>
+        <div><strong id="c-secs">0</strong><span>segundos</span></div>
+      </div>
+      <p class="counter-foot handwritten" id="counter-foot">e contando ♡</p>
+    </section>
+
+    <section class="letter-wrap" id="carta">
+      <article class="letter reveal">
+        <span class="seal" aria-hidden="true">♥</span>
+        <p class="eyebrow">Um bilhete pra guardar</p>
+        <h2 id="greeting">Ei, aniversariante.</h2>
+        <div id="letter-text"></div>
+        <p class="signature handwritten" id="signature"></p>
+      </article>
+    </section>
+
+    <section class="memories" id="lembrancas">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Fotos pra olhar de novo</p>
+        <h2>Seu sorriso e algumas <em>lembranças</em></h2>
+        <p>Tem a nossa ida ao cinema e alguns registros seus que eu adorei. Cada foto ganhou um recadinho. Toque pra ver maior.</p>
+      </div>
+      <div id="photos" class="photos"></div>
+    </section>
+
+    <section class="notes-section" id="desejos">
+      <div class="section-heading center reveal">
+        <p class="eyebrow">Só pra não esquecer</p>
+        <h2>Coisinhas que eu te <em>desejo</em></h2>
+      </div>
+      <div id="notes" class="notes"></div>
+    </section>
+
+    <section class="gifts-section" id="presentes">
+      <div class="section-heading center reveal">
+        <p class="eyebrow">Tem presente também</p>
+        <h2>Raspa aí, <em>vai que é sorte</em></h2>
+        <p>Passa o dedo (ou o mouse) na área prateada.</p>
+      </div>
+      <div class="scratch reveal" id="scratch">
+        <div class="scratch-prize" aria-live="polite">
+          <span class="scratch-emoji" aria-hidden="true">🍧</span>
+          <strong id="scratch-prize"></strong>
+          <span id="scratch-detail"></span>
+        </div>
+        <canvas id="scratch-canvas" aria-label="Raspadinha: passe o dedo para revelar o prêmio"></canvas>
+      </div>
+      <button class="link-button" id="scratch-reveal" type="button">Não consigo raspar, só me mostra</button>
+
+      <div class="section-heading center reveal vouchers-heading">
+        <p class="eyebrow">Vale-presentes</p>
+        <h2>Pode usar <em>quando quiser</em></h2>
+        <p>Toque em "Resgatar" quando for cobrar. Não tem prazo de validade.</p>
+      </div>
+      <div class="vouchers" id="vouchers"></div>
+    </section>
+
+    <section class="trips-section" id="viagens">
+      <div class="section-heading center reveal">
+        <p class="eyebrow">Mapa dos planos</p>
+        <h2>Pra onde a gente <em>vai</em></h2>
+        <p>Toque num destino pra ver no mapa.</p>
+      </div>
+      <div class="trips reveal">
+        <ol class="trip-list" id="trip-list"></ol>
+        <div class="map" id="map" role="region" aria-label="Mapa das viagens"></div>
+      </div>
+    </section>
+
+    <section class="plans-section reveal" id="planos">
+      <p class="eyebrow">Pra quando a gente combinar</p>
+      <h2>Ainda tem muita coisa <em>pela frente</em></h2>
+      <p class="section-intro">Algumas ideias pra nossa lista. Sem data marcada, mas com vontade. Vai marcando o que a gente já fez.</p>
+      <ul id="plans" class="plans"></ul>
+      <p class="plans-footnote" id="plans-note"></p>
+    </section>
+
+    <section class="capsule-section reveal" id="capsula">
+      <p class="eyebrow">Cápsula do tempo</p>
+      <h2>Um recado pro <em>seu próximo aniversário</em></h2>
+      <p class="section-intro" id="capsule-intro">Essa aqui só abre no dia certo. Nada de espiar antes!</p>
+
+      <div class="capsule" id="capsule">
+        <button class="capsule-lock" id="capsule-lock" type="button" aria-describedby="capsule-status">
+          <span class="capsule-icon" aria-hidden="true">🔒</span>
+          <span class="capsule-date" id="capsule-date"></span>
+        </button>
+        <div class="capsule-count" id="capsule-count" aria-live="off">
+          <div><strong id="cap-days">0</strong><span>dias</span></div>
+          <div><strong id="cap-hours">00</strong><span>horas</span></div>
+          <div><strong id="cap-mins">00</strong><span>min</span></div>
+          <div><strong id="cap-secs">00</strong><span>seg</span></div>
+        </div>
+        <p class="capsule-status handwritten" id="capsule-status" aria-live="polite"></p>
+
+        <article class="capsule-letter" id="capsule-letter" hidden tabindex="-1">
+          <h3 id="capsule-title"></h3>
+          <div id="capsule-text"></div>
+          <p class="signature handwritten" id="capsule-signature"></p>
+          <div class="capsule-own" id="capsule-own" hidden>
+            <p class="eyebrow">E o recado que você deixou pra você mesma</p>
+            <blockquote id="capsule-own-text"></blockquote>
+          </div>
+        </article>
+      </div>
+
+      <div class="capsule-note" id="capsule-note">
+        <label for="capsule-input">Quer guardar um recado pra você mesma do futuro também?</label>
+        <textarea id="capsule-input" rows="3" maxlength="600" placeholder="Ex.: Ikaelly de 2027, espero que você já esteja de moto…"></textarea>
+        <div class="capsule-note-row">
+          <small>Fica guardado só neste aparelho e aparece quando a cápsula abrir.</small>
+          <button class="voucher-btn" id="capsule-save" type="button">Guardar na cápsula</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cake-section reveal" id="bolo">
+      <p class="eyebrow">Faltou uma coisa</p>
+      <h2>Faz um pedido e <em>sopra as velinhas</em></h2>
+      <p class="section-intro">Toque em cada vela pra apagar.</p>
+      <div class="cake" id="cake">
+        <div class="candles" id="candles"></div>
+        <div class="cake-top"></div>
+        <div class="cake-layer one"></div>
+        <div class="cake-layer two"></div>
+        <div class="plate"></div>
+      </div>
+      <p class="cake-message" id="cake-message" aria-live="polite"></p>
+    </section>
+
+    <section class="comfort-section reveal" id="carinho">
+      <p class="eyebrow">Esse aqui pode abrir mais de uma vez</p>
+      <h2>Um carinho pra levar com você</h2>
+      <p>Vale pra hoje e pra qualquer outro dia também.</p>
+      <button class="button comfort-button" id="comfort-button" type="button" aria-expanded="false" aria-controls="comfort-message">Abre quando precisar de um carinho ♡</button>
+      <div id="comfort-message" class="comfort-message" tabindex="-1" hidden>
+        <h3 id="comfort-title">Ei, Xuxu.</h3>
+        <div id="comfort-text"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="heart" aria-hidden="true">♥</span>
+      <p id="closing"></p>
+      <a href="#inicio">voltar lá pra cima ↑</a>
+    </footer>
   </main>
-  <script src="conteudo.js"></script><script src="site.js"></script>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" hidden>
+    <span class="music-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="music-label">tocar música</span>
+  </button>
+  <audio id="music" loop preload="auto"></audio>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+    <button class="lightbox-close" id="lightbox-close" type="button">Fechar ×</button>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-caption" class="handwritten"></p>
+  </dialog>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="conteudo.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
