@@ -304,24 +304,10 @@
   if (!trips.length) { $('viagens').style.display = 'none'; }
   if (trips.length && window.L) {
     map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true, attributionControl: true });
-    var tileSources = [
-      { url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', opt: { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' } },
-      { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opt: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' } },
-      { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', opt: { maxZoom: 19, attribution: 'Tiles &copy; Esri' } }
-    ];
-    var tileIndex = 0, tileLayer = null;
-    var useTiles = function (i) {
-      if (tileLayer) { map.removeLayer(tileLayer); }
-      var loaded = 0, failed = 0, src = tileSources[i];
-      tileLayer = L.tileLayer(src.url, src.opt);
-      tileLayer.on('tileload', function () { loaded++; });
-      tileLayer.on('tileerror', function () {
-        failed++;
-        if (failed >= 4 && loaded === 0 && tileIndex < tileSources.length - 1) { tileIndex++; useTiles(tileIndex); }
-      });
-      tileLayer.addTo(map);
-    };
-    useTiles(0);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, referrerPolicy: 'no-referrer',
+      attribution: 'Mapa &copy; <a href="https://www.esri.com">Esri</a>, HERE, Garmin, &copy; OpenStreetMap'
+    }).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     var allPts = trips.map(function (t) { return [t.lat, t.lng]; });
     L.polyline(allPts, { color: '#a8325f', weight: 3, opacity: .7, dashArray: '2 10', lineCap: 'round' }).addTo(map);
