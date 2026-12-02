@@ -26,6 +26,7 @@ window.ANIVERSARIO = {
     { arquivo: "midia/ellynha-praia.jpg", legenda: "Esse sorriso ganha qualquer um. Que nunca te faltem motivos pra sorrir assim.", alt: "Ellynha sorrindo à beira-mar, com os cachos ao vento, um biquíni claro e uma saída de praia branca." },
     { arquivo: "midia/ellynha-academia.jpg", legenda: "Linda e ainda me dá orgulho. Mesmo na correria, você não desiste. Tô torcendo muito por você.", alt: "Ellynha tirando uma selfie no espelho da academia, com roupa de treino coral e verde e celular vermelho." },
     { arquivo: "midia/ellynha-passeio.jpg", legenda: "Essa eu tinha que colocar. Tá linda, Xuxu. Já quero marcar o próximo passeio.", alt: "Ellynha de colete salva-vidas em um passeio na água, com dunas e céu azul ao fundo." },
+    { arquivo: "midia/ellynha-vassoura.jpg", legenda: "Flagrada em pleno expediente! Até de vassoura na mão você consegue posar. E nem vem dizer que é só faxina: isso aí é treino de braço, a academia agradece kkkk", alt: "Ellynha de uniforme cinza segurando uma vassoura perto de uma árvore, olhando para a câmera através de uma grade." },
     { arquivo: "midia/amigo-bandeira.jpg", legenda: "E agora uma foto aleatória minha, só pra você passar vergonha por mim kkkk", alt: "Seu amigo sorrindo e segurando uma bandeira vermelha." }
   ],
 
